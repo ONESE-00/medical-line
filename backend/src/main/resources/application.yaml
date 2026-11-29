@@ -1,0 +1,54 @@
+spring:
+  application:
+    name: apa-assessment
+
+  # Default: local PostgreSQL. Change the DB name per APP_NAME and credentials to match
+  # your local install (common default is postgres/postgres).
+  datasource:
+    url: jdbc:postgresql://localhost:5432/medical_line
+    username: postgres
+    password: postgres
+    driver-class-name: org.postgresql.Driver
+
+  jpa:
+    hibernate:
+      ddl-auto: update          # dev only
+    show-sql: false
+    properties:
+      hibernate.format_sql: true
+
+springdoc:
+  swagger-ui:
+    path: /swagger-ui.html
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info
+
+logging:
+  level:
+    com.apa.backend: DEBUG
+
+server:
+  port: 8080
+
+---
+# FALLBACK PROFILE: run with -Dspring-boot.run.profiles=h2 if Postgres is unavailable.
+spring:
+  config:
+    activate:
+      on-profile: h2
+  datasource:
+    url: jdbc:h2:mem:apa;DB_CLOSE_DELAY=-1
+    username: sa
+    password:
+    driver-class-name: org.h2.Driver
+  jpa:
+    hibernate:
+      ddl-auto: create-drop
+    database-platform: org.hibernate.dialect.H2Dialect
+  h2:
+    console:
+      enabled: true             # http://localhost:8080/h2-console
